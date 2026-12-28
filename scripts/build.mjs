@@ -12,6 +12,7 @@ const assets = [
   'base.css',
   'site.css',
   'legal.css',
+  'analytics.js',
   'site.js',
   'characters.js',
   'chest.js',
