@@ -15,7 +15,7 @@ const assets = [
   'site.js',
   'characters.js',
   'chest.js',
-  'karakter.riv',
+  'karakter1.riv',
   'chest.riv',
   'chest-start.webp',
   'vendor/rive.js',

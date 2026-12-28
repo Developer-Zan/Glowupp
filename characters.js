@@ -36,7 +36,7 @@
   };
   window.uppRive = { runtime, file };
 
-  const loadAssets = () => assets ||= Promise.all([runtime(), file('karakter.riv')]).then(([, buffer]) => buffer);
+  const loadAssets = () => assets ||= Promise.all([runtime(), file('karakter1.riv')]).then(([, buffer]) => buffer);
 
   class Character {
     constructor(element) {
