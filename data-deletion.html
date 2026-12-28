@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete your Upp account and data</title>
+<meta name="description" content="Delete your Upp account in the app, or request deletion of your account or personal data on the web.">
+<meta name="theme-color" content="#ff6411">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<header class="legal-nav"><a class="logo" href="/" aria-label="Upp home"><img src="logo.svg" alt="" width="2135" height="717"></a><a class="back-link" href="/">Back to website</a></header>
+<main class="wrap">
+
+<h1>Delete your data</h1>
+<p>You can delete your Upp account and the personal data linked to it at any time. Use the app if you still have it, or send a request below if you don’t.</p>
+
+<h2>Delete it in the app</h2>
+<p>This is the fastest way.</p>
+<ol>
+  <li>Open Upp and go to <strong>Settings</strong>.</li>
+  <li>Scroll to the bottom and tap <strong>Delete Account</strong>.</li>
+  <li>Confirm. Deletion cannot be undone.</li>
+</ol>
+
+<h2 id="request">Request deletion on the web</h2>
+<p>We’ll write to the email address you enter to confirm the request is yours before we delete anything. We respond within one month, as the GDPR requires.</p>
+
+<form class="request" id="deletionForm" action="https://formspree.io/f/xyklabqq" method="post">
+  <input type="hidden" name="_subject" value="Upp data deletion request">
+  <label class="hp" for="gotcha">Leave this blank</label><input class="hp" id="gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+  <label for="deletionEmail">Email address you used with Upp</label>
+  <input id="deletionEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
+  <label for="deletionUsername">Username (optional)</label>
+  <input id="deletionUsername" name="username" autocomplete="username" maxlength="100">
+  <fieldset>
+    <legend>What should we delete?</legend>
+    <label class="choice"><input type="radio" name="request_type" value="Account and all data" required checked><span>My account and all my data</span></label>
+    <label class="choice"><input type="radio" name="request_type" value="Specific data only"><span>Only some of my data, and keep my account</span></label>
+    <label class="choice"><input type="radio" name="request_type" value="Waitlist entry"><span>My waitlist email address</span></label>
+  </fieldset>
+  <label for="deletionDetails" id="detailsLabel">Details (optional)</label>
+  <textarea id="deletionDetails" name="message" maxlength="2000" aria-describedby="detailsHint"></textarea>
+  <p class="small" id="detailsHint" style="margin:0">If you only want some data deleted, tell us which. Please don’t include passwords or health details.</p>
+  <label class="choice"><input type="checkbox" name="understood" value="Yes" required><span>I understand that deleted data cannot be recovered.</span></label>
+  <button class="button" type="submit">Send deletion request</button>
+  <p class="request-status" id="deletionStatus" role="status" aria-live="polite"></p>
+</form>
+<p>Prefer email? Write to <a href="mailto:jakob@glowupp.org?subject=Upp%20data%20deletion%20request">jakob@glowupp.org</a> from the address linked to your account.</p>
+
+<h2>What is deleted</h2>
+<ul>
+  <li>Your profile, sign-in credentials, avatar and body measurements</li>
+  <li>Workout plans and history, runs and routes, food and water logs</li>
+  <li>Injury or medical information you added</li>
+  <li>XP, streaks, gems, badges and other progress</li>
+  <li>Your likes, and comments you left on other people’s posts</li>
+</ul>
+
+<h2>What is kept, and for how long</h2>
+<table>
+  <tr><th>Data</th><th>What happens</th></tr>
+  <tr><td>Public Community posts</td><td>Kept without your name, username or avatar. To remove them completely, delete your posts before you delete your account.</td></tr>
+  <tr><td>Backup copies</td><td>Overwritten or deleted within 30 days.</td></tr>
+  <tr><td>Deletion record (user ID, status, time)</td><td>Deleted automatically after 180 days.</td></tr>
+  <tr><td>Crash reports</td><td>Deleted after 90 days.</td></tr>
+  <tr><td>Usage analytics, if you opted in</td><td>Deleted 12 months after collection, or earlier if you ask us in your request.</td></tr>
+</table>
+<p>Upp does not write to Android Health Connect, so deleting your Upp account does not change the records there. You can manage those in Health Connect itself.</p>
+<p>Upp is operated by Jakob Tominc, Butajnova 4a, 1354 Horjul, Slovenia. Our <a href="/privacy-policy">Privacy Policy</a> explains how we handle your data and your other rights.</p>
+
+</main>
+<footer class="legal-footer"><a href="/">Home</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-of-service">Terms of Service</a><a href="/data-deletion" aria-current="page">Delete my data</a></footer>
+<script>
+  const form = document.getElementById('deletionForm');
+  const status = document.getElementById('deletionStatus');
+  const button = form.querySelector('button');
+  const details = document.getElementById('deletionDetails');
+  const detailsLabel = document.getElementById('detailsLabel');
+
+  const syncDetails = () => {
+    const partial = form.elements.request_type.value === 'Specific data only';
+    details.required = partial;
+    detailsLabel.textContent = partial ? 'Which data should we delete?' : 'Details (optional)';
+  };
+  form.addEventListener('change', syncDetails);
+  syncDetails();
+
+  // iOS Safari only applies :active on touch when a touch listener exists.
+  document.addEventListener('touchstart', () => {}, { passive: true });
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    status.textContent = '';
+    status.className = 'request-status';
+    try {
+      const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error('Request failed');
+      form.reset();
+      syncDetails();
+      status.textContent = 'Request sent. We’ll email you to confirm it before we delete anything.';
+      status.classList.add('success');
+    } catch {
+      status.textContent = 'Your request could not be sent. Try again, or email jakob@glowupp.org.';
+      status.classList.add('error');
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send deletion request';
+    }
+  });
+</script>
+</body>
+</html>
