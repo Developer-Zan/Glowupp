@@ -14,7 +14,7 @@
 <main class="wrap">
 
 <h1>Upp Privacy Policy</h1>
-<p class="meta">Last updated: 28 December 2026 · Version 2026-12-28-v1</p>
+<p class="meta">Last updated: 28 December 2026 · Version 2026-12-28-v2</p>
 
 <p>This Privacy Policy explains how Upp ("Upp", "we", "us", "our") collects, uses, stores, shares and protects personal data when you use the Upp mobile application (the "App") or our website at <a href="https://glowupp.org">glowupp.org</a> (the "Website"). It is written in accordance with the EU General Data Protection Regulation (Regulation (EU) 2016/679, "GDPR"), the Slovenian Personal Data Protection Act (ZVOP-2) and the Google Play policies that apply to health and fitness apps. Please read it together with our <a href="/terms-of-service">Terms of Service</a>.</p>
 
@@ -88,6 +88,12 @@
 </ul>
 <p>The Website does not use advertising cookies and we do not use Website data for behavioural advertising.</p>
 
+<h3>2.10 Account decisions by our moderators</h3>
+<ul>
+  <li><strong>Account emails:</strong> if a moderator suspends, restores or deletes your account, we may email you about it. For this we use your email address, the decision, the reason and any details the moderator adds. The email is delivered through Resend. If you reply, we process your reply to answer you and, where needed, to look at the decision again.</li>
+  <li><strong>Moderator log:</strong> we record which moderator suspended, restored or deleted an account, the user ID of that account, the result and the time. The log does not contain your email address or the reason for the decision.</li>
+</ul>
+
 <h2>3. Why we process your data and the legal bases</h2>
 <table>
   <tr><th>Purpose</th><th>Data</th><th>Legal basis</th></tr>
@@ -98,6 +104,8 @@
   <tr><td>Optional App usage analytics</td><td>Pseudonymous usage events with no directly identifying fields</td><td>Your consent — Art. 6(1)(a) GDPR, granted during onboarding or in Settings → Privacy; you can withdraw it at any time</td></tr>
   <tr><td>Optional Website analytics</td><td>Pages viewed, clicks, page speed, browser and device information, IP address and a random identifier</td><td>Your consent — Art. 6(1)(a) GDPR, given when the Website asks; you can withdraw it at any time through "Analytics choice" at the bottom of every Website page</td></tr>
   <tr><td>Fixing crashes, protecting the service, preventing abuse</td><td>Crash reports, technical data</td><td>Legitimate interest — Art. 6(1)(f) GDPR (balanced and limited to what is necessary)</td></tr>
+  <tr><td>Telling you that your account was suspended, restored or deleted, and why</td><td>Email address, the decision, its reason and details</td><td>Performance of a contract — Art. 6(1)(b) GDPR</td></tr>
+  <tr><td>Enforcing our Terms and keeping a record of moderators' decisions, so that we can check them and prevent misuse</td><td>User ID, moderator, decision, result and time</td><td>Legitimate interest — Art. 6(1)(f) GDPR</td></tr>
   <tr><td>Managing the early-access waitlist and sending confirmation</td><td>Email address, submission metadata</td><td>Your consent — Art. 6(1)(a) GDPR, given when you submit the waitlist form; you can withdraw it at any time</td></tr>
   <tr><td>Preventing automated or abusive Website submissions</td><td>One-way IP hash and technical request data</td><td>Legitimate interest — Art. 6(1)(f) GDPR</td></tr>
   <tr><td>Responding to Website enquiries</td><td>Name, email address and message</td><td>Steps at your request / performance of a contract — Art. 6(1)(b) GDPR, or legitimate interest — Art. 6(1)(f), depending on the enquiry</td></tr>
@@ -113,9 +121,9 @@
   <tr><td>FatSecret</td><td>Food search terms and barcode queries, forwarded through our own authenticated Cloud Function proxy</td><td>US</td></tr>
   <tr><td>Open Food Facts</td><td>Barcode queries sent directly from the App to the public Open Food Facts API</td><td>France (EU)</td></tr>
   <tr><td>PostHog (EU Cloud)</td><td>Opt-in App usage events with no directly identifying fields; opt-in Website analytics (see section 2.9)</td><td>EU</td></tr>
-  <tr><td>Cloudflare</td><td>Website requests, security logs, and execution of the waitlist functions</td><td>Global infrastructure, including the US</td></tr>
+  <tr><td>Cloudflare</td><td>Website requests, security logs, and execution of the waitlist, moderator and account email functions</td><td>Global infrastructure, including the US</td></tr>
   <tr><td>Upstash</td><td>Waitlist email address, submission record, duplicate-protection hash and temporary abuse-prevention hash</td><td>Configured database region</td></tr>
-  <tr><td>Resend</td><td>Waitlist email address and confirmation-email delivery metadata</td><td>US</td></tr>
+  <tr><td>Resend</td><td>Waitlist email address, account emails (email address, the decision, its reason and details), and delivery metadata for both</td><td>US</td></tr>
   <tr><td>Formspree</td><td>Name, email address and the message or request submitted through the Website contact or data deletion form</td><td>US</td></tr>
 </table>
 
@@ -128,6 +136,8 @@
   <li><strong>Account deletion:</strong> when you delete your account (see section 8), your profile, credentials and personal data are removed from the active production systems within a short processing period. Temporary backup copies on Google infrastructure may remain for up to 30 days before they are overwritten or deleted.</li>
   <li><strong>Public Community content after deletion:</strong> to preserve the integrity of conversations, your public posts are kept but <strong>anonymised</strong> (author, username and avatar replaced with "[deleted]" and an anonymised identity) rather than removed. You can permanently delete your own posts at any time before deleting your account.</li>
   <li><strong>Deletion audit log:</strong> technical deletion records (user ID, status, time, anonymised error text) are kept for 180 days, after which they are deleted automatically.</li>
+  <li><strong>Moderator log:</strong> entries (see section 2.10) are kept for 180 days, after which they are deleted automatically. They remain for that time even if the account is deleted.</li>
+  <li><strong>Account emails:</strong> Resend keeps the emails and their delivery records according to its retention settings. We keep replies like other contact enquiries.</li>
   <li><strong>Crash reports:</strong> Firebase Crashlytics deletes crash reports after 90 days.</li>
   <li><strong>Analytics:</strong> PostHog events are kept for the retention period configured in our PostHog project (currently 12 months from collection), after which they are deleted. You can opt out or request deletion earlier via the contact details below.</li>
   <li><strong>Local caches:</strong> the food catalogue cache is stored on your device for at most 24 hours, in line with the FatSecret developer terms.</li>
