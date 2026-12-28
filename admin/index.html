@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ff6411">
+<title>Upp – admin</title>
+<!-- No analytics or other people's scripts here. The scripts find the parts by id and data attributes. -->
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header class="admin-nav">
+  <a class="logo" href="/admin/" aria-label="Upp admin home"><img src="/logo.svg" alt="" width="2135" height="717"></a>
+  <button class="text-link" id="sign-out" type="button" hidden>Sign out</button>
+</header>
+<main class="wrap">
+  <h1>Admin</h1>
+  <p id="message" role="status">Loading…</p>
+  <div class="actions"><button class="button" id="sign-in" type="button" hidden>Sign in with Google</button></div>
+  <div id="panel" hidden>
+    <ul class="tools">
+      <li><a href="/admin/reports"><strong>Reported posts</strong><span>Keep or remove Community posts that people reported.</span><em id="reports-note"></em></a></li>
+      <li><a href="/admin/users"><strong>User accounts</strong><span>Find an account, suspend it, or delete it with all its data.</span><em id="users-note"></em></a></li>
+      <li><a href="/admin/waitlist"><strong>Waitlist</strong><span>Remove an email address from the waitlist.</span></a></li>
+    </ul>
+    <h2>Elsewhere</h2>
+    <ul class="links">
+      <li><a href="https://console.firebase.google.com/project/looksmaxingapp/overview" target="_blank" rel="noopener noreferrer">Firebase console</a> for everything else. It needs its own permission.</li>
+      <li><a href="https://formspree.io/forms" target="_blank" rel="noopener noreferrer">Formspree</a> for requests sent through the data deletion page.</li>
+    </ul>
+  </div>
+</main>
+
+<script type="module" src="/admin/home.js"></script>
+</body>
+</html>
