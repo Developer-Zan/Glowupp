@@ -46,4 +46,5 @@ await Promise.all(assets.map(async asset => {
   await mkdir(dirname(resolve(output, asset)), { recursive: true });
   await copyFile(resolve(root, asset), resolve(output, asset));
 }));
+await copyFile(resolve(root, 'cloudflare/_headers'), resolve(output, '_headers'));
 console.log(`Built ${assets.length} public assets in dist/`);

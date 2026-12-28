@@ -19,6 +19,17 @@ Before adding the Resend variables, verify your sending domain in Resend. The co
 
 The frontend posts to `/api/waitlist`. Netlify rewrites that path to the deployed function using `netlify.toml`. Emails are stored in the `waitlist:entries` Redis hash with atomic duplicate protection and per-IP rate limiting. The public `/api/waitlist-count` endpoint returns only the unique-entry count and is cached; it never exposes addresses.
 
+## Cloudflare setup
+
+The same code also runs as a Cloudflare Worker. `cloudflare/worker.mjs` passes requests to the handlers in `netlify/functions`, so keep that folder. Settings are in `wrangler.jsonc`, and security headers in `cloudflare/_headers`.
+
+1. In **Workers & Pages**, create a Worker from this repository and name it `upp-website`.
+2. Set the build command to `npm run build` and the deploy command to `npx wrangler deploy`.
+3. Add the four variables listed above to the Worker's **Variables and Secrets** (runtime, not build), as secrets.
+4. Test the waitlist on the `workers.dev` address. It writes to the real waitlist.
+5. Add the domain to Cloudflare and compare every DNS record with the old provider before changing nameservers. Keep mail records (MX, SPF, DKIM, DMARC) as **DNS only**.
+6. Add `glowupp.org` as a custom domain on the Worker, and redirect `www` to it.
+
 ## Local verification
 
 With Node.js installed:
