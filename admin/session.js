@@ -14,6 +14,7 @@ const FUNCTIONS = LOCAL
 export const REPORTS = `${FUNCTIONS}/adminReports`;
 export const USERS = `${FUNCTIONS}/adminUsers`;
 export const WAITLIST = "/api/admin-waitlist";
+export const NOTIFY = "/api/admin-notify";
 
 const auth = getAuth(initializeApp(LOCAL ? { ...firebaseConfig, apiKey: "local", projectId: "demo-upp" } : firebaseConfig));
 if (LOCAL) connectAuthEmulator(auth, "http://127.0.0.1:9099");

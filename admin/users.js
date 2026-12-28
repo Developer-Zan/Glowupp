@@ -1,5 +1,6 @@
 // User accounts: find, suspend, restore and delete. The server is functions/adminUsers.js.
-import { $, USERS, call, fail, say, start } from "./session.js";
+// The email about it is sent by netlify/functions/admin-notify.js.
+import { $, NOTIFY, USERS, call, fail, say, start } from "./session.js";
 
 const ERRORS = {
   "not-found": "No account found. Check the spelling, or try the username.",
@@ -9,6 +10,7 @@ const ERRORS = {
   "delete-failed": "The deletion stopped before it finished. Try again: it continues where it stopped.",
 };
 const DELETION = { in_progress: "being deleted", failed: "deletion failed, try again", succeeded: "deleted" };
+const SUBMIT = { suspend: "Suspend account", restore: "Restore account", delete: "Delete for good" };
 const when = (ms) => (ms ? new Date(ms).toLocaleString() : "–");
 
 function status(user) {
@@ -33,47 +35,79 @@ function card(user) {
   const locked = user.moderator || gone || user.deletion === "in_progress";
   part("moderator").hidden = !user.moderator;
   part("actions").hidden = locked;
-  part("suspend").hidden = user.disabled || !user.exists;
-  part("restore").hidden = !user.disabled;
+  part("open-suspend").hidden = user.disabled || !user.exists;
+  part("open-restore").hidden = !user.disabled;
 
-  const act = async (body, working, done) => {
-    node.querySelectorAll("button, input").forEach((item) => { item.disabled = true; });
+  const lock = (locked) => node.querySelectorAll("button, input, select, textarea").forEach((item) => { item.disabled = locked; });
+  // email: { reason, note } to tell the person, or null.
+  const act = async (body, email, working, done) => {
+    lock(true);
     say(working);
     $("message").scrollIntoView({ block: "center" });
+    let changed;
     try {
-      const answer = await call(USERS, { ...body, uid: user.uid });
-      node.replaceWith(card(answer.user));
-      say(done);
+      changed = (await call(USERS, { ...body, uid: user.uid })).user;
     } catch (error) {
-      node.querySelectorAll("button, input").forEach((item) => { item.disabled = false; });
+      lock(false);
       sync();
-      fail(error, {
+      return fail(error, {
         ...ERRORS,
-        ...(body.action === "delete" && { unreachable: "The connection was lost. The deletion may still be running: look the account up again in a few minutes." }),
+        ...(body.action === "delete" && { unreachable: "The connection was lost. The deletion may still be running: look the account up again in a few minutes. No email was sent." }),
       });
     }
+    node.replaceWith(card(changed));
+    if (!email) return say(done);
+    say(`${done} Sending the email…`);
+    try {
+      await call(NOTIFY, { kind: body.action, uid: user.uid, email: user.email, ...email });
+      say(`${done} Email sent to ${user.email}.`);
+    } catch { say(`${done} The email could not be sent. Please write to ${user.email} yourself.`); }
   };
-  part("suspend").addEventListener("click", () => {
-    if (confirm("Suspend this account? The person can’t sign in until you restore it. Their data and posts stay.")) {
-      act({ action: "suspend" }, "Suspending…", "Account suspended.");
-    }
-  });
-  part("restore").addEventListener("click", () => act({ action: "restore" }, "Restoring…", "Account restored."));
 
-  // Deleting can't be undone, so the moderator types the address of the account first.
-  const form = part("delete-form");
-  const typed = form.elements.confirm;
+  // One form for all three decisions. Deleting can't be undone, so there the moderator also types the address.
+  const form = part("form");
+  const { email, reason, note, confirm: typed } = form.elements;
   const expected = user.email || user.uid;
-  const sync = () => { part("delete").disabled = typed.value.trim().toLowerCase() !== expected.toLowerCase(); };
+  let kind = "suspend";
   set("expected", expected);
-  part("open-delete").addEventListener("click", () => { form.hidden = false; typed.focus(); });
-  part("cancel").addEventListener("click", () => { form.hidden = true; typed.value = ""; sync(); });
-  typed.addEventListener("input", sync);
-  sync();
+  part("email-choice").hidden = !user.email;
+  email.checked = Boolean(user.email);
+  function sync() {
+    const deleting = kind === "delete", restoring = kind === "restore";
+    for (const name of ["suspend", "restore", "delete"]) part(`about-${name}`).hidden = name !== kind;
+    part("reason-field").hidden = restoring;
+    part("email-label").textContent = restoring ? "Email the person that the account is active again" : "Email the person and tell them why";
+    part("confirm-field").hidden = !deleting;
+    part("email-fields").hidden = !email.checked;
+    part("note-label").textContent = restoring ? "Message (optional)" : reason.value === "other" ? "Reason, in your own words" : "Details (optional)";
+    for (const option of reason.options) option.hidden = option.disabled = !option.value || (option.dataset.only || kind) !== kind;
+    const explained = !email.checked || restoring || (reason.value && (reason.value !== "other" || note.value.trim()));
+    const confirmed = !deleting || typed.value.trim().toLowerCase() === expected.toLowerCase();
+    part("submit").disabled = !explained || !confirmed;
+    part("submit").textContent = SUBMIT[kind];
+    part("submit").classList.toggle("remove", !restoring);
+  }
+  const open = (next) => {
+    kind = next;
+    reason.value = "";
+    note.value = typed.value = "";
+    form.hidden = false;
+    sync();
+    form.scrollIntoView({ block: "nearest" });
+  };
+  part("open-suspend").addEventListener("click", () => open("suspend"));
+  part("open-restore").addEventListener("click", () => open("restore"));
+  part("open-delete").addEventListener("click", () => open("delete"));
+  part("cancel").addEventListener("click", () => { form.hidden = true; });
+  form.addEventListener("input", sync);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    act({ action: "delete", confirm: typed.value.trim() }, "Deleting. This can take a few minutes, so keep this page open…", "Account and data deleted.");
+    const message = email.checked ? { reason: reason.value, note: note.value.trim() } : null;
+    if (kind === "suspend") return act({ action: "suspend" }, message, "Suspending…", "Account suspended.");
+    if (kind === "restore") return act({ action: "restore" }, message, "Restoring…", "Account restored.");
+    act({ action: "delete", confirm: typed.value.trim() }, message, "Deleting. This can take a few minutes, so keep this page open…", "Account and data deleted.");
   });
+  sync();
   return node;
 }
 

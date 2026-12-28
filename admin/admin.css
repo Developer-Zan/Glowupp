@@ -42,12 +42,16 @@ pre { margin: .5rem 0 0; padding: 1rem; border-radius: .9rem; background: var(--
 .links li + li { margin-top: .5rem; }
 
 .search { margin-top: 1.5rem; }
-.search label, .danger label { display: block; font-weight: 700; }
+.search label, .decision label { display: block; font-weight: 700; }
 .search div { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
 .search input { flex: 1 1 16rem; }
-.search input, .danger input { min-width: 0; min-height: 3.25rem; padding: .7rem 1rem; border: 2px solid var(--ink); border-radius: .9rem; background: var(--white); }
+.search input, .decision input:not([type="checkbox"]), .decision select, .decision textarea { min-width: 0; min-height: 3.25rem; padding: .7rem 1rem; border: 2px solid var(--ink); border-radius: .9rem; background: var(--white); font-weight: 400; }
 #result h2, #entry h2 { font-size: clamp(1.1rem, 2.6vw, 1.6rem); }
-.danger { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 2px solid #dddce3; }
-.danger label { margin-top: 1rem; }
-.danger input { display: block; width: 100%; margin-top: .5rem; }
+.decision { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 2px solid #dddce3; }
+.decision label { margin-top: 1rem; }
+.decision input:not([type="checkbox"]), .decision select, .decision textarea { display: block; width: 100%; margin-top: .5rem; }
+.decision textarea { resize: vertical; }
+.decision .check { display: flex; align-items: center; gap: .7rem; cursor: pointer; }
+.decision .check input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--ink); }
+.decision .hint { color: #5b5864; font-size: 1rem; }
 .button:disabled { cursor: default; opacity: .45; }
