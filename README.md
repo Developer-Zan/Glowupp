@@ -30,6 +30,14 @@ The same code also runs as a Cloudflare Worker. `cloudflare/worker.mjs` passes r
 5. Add the domain to Cloudflare and compare every DNS record with the old provider before changing nameservers. Keep mail records (MX, SPF, DKIM, DMARC) as **DNS only**.
 6. Add `glowupp.org` as a custom domain on the Worker, and redirect `www` to it.
 
+## Reported posts page
+
+`/admin/reports` is a private page where the Upp team keeps or removes reported Community posts. The server checks the Google account on every call; the allowed addresses are in Firestore under `system_config/moderators`, field `emails`.
+
+- Never put passwords, allowed addresses or other secrets in `admin/`: everybody can read these files.
+- Show post text only with `textContent`, because users write it.
+- Do not load analytics or other people's scripts on this page.
+
 ## Local verification
 
 With Node.js installed:

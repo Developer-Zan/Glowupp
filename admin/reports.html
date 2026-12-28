@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ff6411">
+<title>Upp – reported posts</title>
+<!-- No analytics or other people's scripts here. reports.js finds the parts by id, data-field and data-action. -->
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="admin-nav">
+  <a class="logo" href="/" aria-label="Upp home"><img src="../logo.svg" alt="" width="2135" height="717"></a>
+  <button class="text-link" id="sign-out" type="button" hidden>Sign out</button>
+</header>
+<main class="wrap">
+  <h1>Reported posts</h1>
+  <p id="message" role="status">Loading…</p>
+  <div class="actions">
+    <button class="button" id="sign-in" type="button" hidden>Sign in with Google</button>
+    <button class="button" id="show-all" type="button" hidden>Show all open reports</button>
+  </div>
+  <div id="reports"></div>
+</main>
+
+<template id="report-template">
+  <article class="report">
+    <strong class="status" data-field="status"></strong>
+    <h2 data-field="title"></h2>
+    <p data-field="description"></p>
+    <dl>
+      <div><dt>Author</dt><dd data-field="author"></dd></div>
+      <div><dt>Reports</dt><dd data-field="reasons"></dd></div>
+      <div><dt>Last report</dt><dd data-field="when"></dd></div>
+    </dl>
+    <details><summary>More about the post</summary><pre data-field="details"></pre></details>
+    <div class="actions">
+      <button class="button" type="button" data-action="keep">Keep the post</button>
+      <button class="button remove" type="button" data-action="remove">Remove the post</button>
+    </div>
+  </article>
+</template>
+
+<script type="module" src="reports.js"></script>
+</body>
+</html>

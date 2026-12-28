@@ -8,7 +8,7 @@
   // Variables set in the dashboard survive a deploy.
   "keep_vars": true,
   "assets": {
-    // /data-deletion, /privacy-policy and /terms-of-service find their .html file by default.
+    // /data-deletion, /privacy-policy, /terms-of-service and /admin/reports find their .html file by default.
     "directory": "./dist",
     "run_worker_first": ["/api/*"]
   },
