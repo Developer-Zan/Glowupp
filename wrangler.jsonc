@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
-  "name": "upp-website",
+  "name": "upp",
   "main": "cloudflare/worker.mjs",
   "compatibility_date": "2026-12-01",
   // Lets the waitlist handlers use node:crypto and process.env.

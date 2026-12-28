@@ -23,7 +23,7 @@ The frontend posts to `/api/waitlist`. Netlify rewrites that path to the deploye
 
 The same code also runs as a Cloudflare Worker. `cloudflare/worker.mjs` passes requests to the handlers in `netlify/functions`, so keep that folder. Settings are in `wrangler.jsonc`, and security headers in `cloudflare/_headers`.
 
-1. In **Workers & Pages**, create a Worker from this repository and name it `upp-website`.
+1. In **Workers & Pages**, create a Worker from this repository and name it `upp`, the name in `wrangler.jsonc`.
 2. Set the build command to `npm run build` and the deploy command to `npx wrangler deploy`.
 3. Add the four variables listed above to the Worker's **Variables and Secrets** (runtime, not build), as secrets.
 4. Test the waitlist on the `workers.dev` address. It writes to the real waitlist.
