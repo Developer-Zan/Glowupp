@@ -1,0 +1,27 @@
+@import url("../base.css");
+
+[hidden] { display: none !important; }
+.admin-nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.25rem var(--gutter); background: var(--orange); }
+.admin-nav .text-link { min-height: 2.75rem; font-weight: 600; }
+.wrap { width: min(100% - 2.5rem, 50rem); margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.25rem); line-height: 1; letter-spacing: -.04em; }
+#message { margin-top: 1rem; }
+#message:empty { display: none; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+
+.report { margin-top: 1.5rem; padding: clamp(1.25rem, 4vw, 2rem); border-radius: 1.6rem; background: #f0eff4; overflow-wrap: anywhere; }
+.report h2 { margin-top: .9rem; font-size: clamp(1.4rem, 2.6vw, 1.8rem); line-height: 1.15; letter-spacing: -.02em; }
+.report p { margin-top: .6rem; white-space: pre-line; }
+.report p:empty { display: none; }
+.status { display: inline-block; padding: .2rem .8rem; border-radius: 1rem; background: var(--white); font-size: 1rem; }
+[data-status="hidden"] .status { background: var(--yellow); }
+[data-status="removed"] .status { background: var(--red); color: var(--white); }
+dl { display: grid; gap: .5rem; margin: 1.25rem 0; }
+dl div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; }
+dt { color: #5b5864; }
+dd { margin: 0; font-weight: 600; }
+summary { padding: .5rem 0; font-weight: 600; cursor: pointer; }
+pre { margin: .5rem 0 0; padding: 1rem; border-radius: .9rem; background: var(--white); font: .9375rem/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+.button.remove { background: var(--red); }
+@media (hover: hover) { .button.remove:hover { background: #982030; } }
+@media (max-width: 480px) { .report .button { flex: 1 1 100%; } }
