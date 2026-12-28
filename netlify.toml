@@ -25,6 +25,11 @@
   to = "/terms-of-service.html"
   status = 200
 
+[[redirects]]
+  from = "/data-deletion"
+  to = "/data-deletion.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]

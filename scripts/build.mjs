@@ -8,17 +8,42 @@ const assets = [
   'index.html',
   'privacy-policy.html',
   'terms-of-service.html',
+  'data-deletion.html',
+  'base.css',
+  'site.css',
   'legal.css',
+  'site.js',
+  'characters.js',
+  'chest.js',
+  'karakter.riv',
+  'chest.riv',
+  'chest-start.webp',
+  'vendor/rive.js',
+  'vendor/rive.wasm',
+  'fonts/archivo-expanded.woff2',
+  'fonts/dm-sans.woff2',
   'favicon.png',
   'Upp.svg',
-  'upp-welcome.png',
-  'upp-home.png',
-  'upp-active-run.png',
-  'upp-workout-path.png',
-  'upp-log-meal.png'
+  'logo.svg',
+  'upp-workout-path.webp',
+  'upp-active-run.webp',
+  'upp-nutrition.jpg',
+  'upp-progress.jpg',
+  'upp-quests.webp',
+  'upp-chest-rare.webp',
+  'character-start.webp',
+  'character-lifter.webp',
+  'character-runner.webp',
+  'character-eater.webp',
+  'character-champion.webp',
+  'character-everyday-f.webp',
+  'character-pointing.webp'
 ];
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
-await Promise.all(assets.map(asset => copyFile(resolve(root, asset), resolve(output, asset))));
+await Promise.all(assets.map(async asset => {
+  await mkdir(dirname(resolve(output, asset)), { recursive: true });
+  await copyFile(resolve(root, asset), resolve(output, asset));
+}));
 console.log(`Built ${assets.length} public assets in dist/`);
