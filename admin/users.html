@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ff6411">
+<title>Upp – user accounts</title>
+<!-- No analytics or other people's scripts here. The scripts find the parts by id and data attributes. -->
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header class="admin-nav">
+  <a class="logo" href="/admin/" aria-label="Upp admin home"><img src="/logo.svg" alt="" width="2135" height="717"></a>
+  <button class="text-link" id="sign-out" type="button" hidden>Sign out</button>
+</header>
+<main class="wrap">
+  <a class="back" href="/admin/">All tools</a>
+  <h1>User accounts</h1>
+  <p id="message" role="status">Loading…</p>
+  <div class="actions"><button class="button" id="sign-in" type="button" hidden>Sign in with Google</button></div>
+  <div id="panel" hidden>
+    <form class="search" id="search">
+      <label for="query">Email address, username or user ID</label>
+      <div><input id="query" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="254" required><button class="button">Find</button></div>
+    </form>
+    <div id="result"></div>
+  </div>
+</main>
+
+<template id="user-template">
+  <article class="report">
+    <strong class="status" data-field="status"></strong>
+    <h2 data-field="title"></h2>
+    <dl>
+      <div><dt>Username</dt><dd data-field="username"></dd></div>
+      <div><dt>Created</dt><dd data-field="created"></dd></div>
+      <div><dt>Last sign-in</dt><dd data-field="lastSignIn"></dd></div>
+      <div><dt>User ID</dt><dd data-field="uid"></dd></div>
+    </dl>
+    <p data-part="moderator" hidden>This is a moderator’s account, so it can’t be changed here.</p>
+    <div data-part="actions">
+      <div class="actions">
+        <button class="button" type="button" data-part="suspend">Suspend</button>
+        <button class="button" type="button" data-part="restore" hidden>Restore</button>
+        <button class="button remove" type="button" data-part="open-delete">Delete account and data</button>
+      </div>
+      <form class="danger" data-part="delete-form" hidden>
+        <p><strong>This can’t be undone.</strong> First make sure the request came from the owner: they should confirm it from the email address of this account.</p>
+        <label>Type <b data-field="expected"></b> to confirm<input name="confirm" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        <div class="actions">
+          <button class="button remove" data-part="delete">Delete for good</button>
+          <button class="button light" type="button" data-part="cancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </article>
+</template>
+
+<script type="module" src="/admin/users.js"></script>
+</body>
+</html>

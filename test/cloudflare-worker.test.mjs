@@ -43,3 +43,16 @@ test('worker rejects wrong methods and unknown paths', async () => {
   assert.equal((await call('/api/waitlist-count', { method: 'POST', body: '{}' })).status, 405);
   assert.equal((await call('/api/nothing')).status, 404);
 });
+
+test('worker passes the sign-in on to the admin waitlist', async t => {
+  configure();
+  const seen = [];
+  t.mock.method(global, 'fetch', async (url, options) => {
+    seen.push(options.headers.Authorization);
+    return { status: 403 };
+  });
+  const options = { method: 'POST', body: JSON.stringify({ action: 'find', email: 'a@b.co' }) };
+  assert.equal((await call('/api/admin-waitlist', options)).status, 401);
+  assert.equal((await call('/api/admin-waitlist', { ...options, headers: { authorization: 'Bearer token' } })).status, 403);
+  assert.deepEqual(seen, ['Bearer token']);
+});

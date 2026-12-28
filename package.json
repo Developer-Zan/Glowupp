@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "check": "node --check netlify/functions/waitlist.js && node --check netlify/functions/waitlist-count.js && node --check cloudflare/worker.mjs && node --test",
+    "check": "node --check netlify/functions/waitlist.js && node --check netlify/functions/waitlist-count.js && node --check netlify/functions/admin-waitlist.js && node --check cloudflare/worker.mjs && node --test",
     "build": "npm run check && node scripts/build.mjs"
   }
 }

@@ -16,6 +16,11 @@
   status = 200
 
 [[redirects]]
+  from = "/api/admin-waitlist"
+  to = "/.netlify/functions/admin-waitlist"
+  status = 200
+
+[[redirects]]
   from = "/privacy-policy"
   to = "/privacy-policy.html"
   status = 200
@@ -33,6 +38,16 @@
 [[redirects]]
   from = "/admin/reports"
   to = "/admin/reports.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/users"
+  to = "/admin/users.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/waitlist"
+  to = "/admin/waitlist.html"
   status = 200
 
 [[headers]]

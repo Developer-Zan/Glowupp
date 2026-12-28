@@ -30,9 +30,15 @@ The same code also runs as a Cloudflare Worker. `cloudflare/worker.mjs` passes r
 5. Add the domain to Cloudflare and compare every DNS record with the old provider before changing nameservers. Keep mail records (MX, SPF, DKIM, DMARC) as **DNS only**.
 6. Add `glowupp.org` as a custom domain on the Worker, and redirect `www` to it.
 
-## Reported posts page
+## Admin pages
 
-`/admin/reports` is a private page where the Upp team keeps or removes reported Community posts. The server checks the Google account on every call; the allowed addresses are in Firestore under `system_config/moderators`, field `emails`.
+`/admin` is the private area for the Upp team: one Google sign-in, then the tools. The server checks the account on every call; the allowed addresses are in Firestore under `system_config/moderators`, field `emails`.
+
+| Page | Server |
+|---|---|
+| `/admin/reports` keeps or removes reported posts | Firebase function `adminReports` |
+| `/admin/users` finds, suspends, restores or deletes an account | Firebase function `adminUsers` |
+| `/admin/waitlist` removes an address from the waitlist | `netlify/functions/admin-waitlist.js`, which asks `adminReports` whether the account is a moderator |
 
 - Never put passwords, allowed addresses or other secrets in `admin/`: everybody can read these files.
 - Show post text only with `textContent`, because users write it.
