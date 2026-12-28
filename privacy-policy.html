@@ -7,13 +7,14 @@
 <meta name="description" content="Learn how Upp collects, uses, stores and protects personal data across the Upp app and website.">
 <meta name="theme-color" content="#ff6411">
 <link rel="stylesheet" href="legal.css">
+<script src="analytics.js" defer></script>
 </head>
 <body>
 <header class="legal-nav"><a class="logo" href="/" aria-label="Upp home"><img src="logo.svg" alt="" width="2135" height="717"></a><a class="back-link" href="/">Back to website</a></header>
 <main class="wrap">
 
 <h1>Upp Privacy Policy</h1>
-<p class="meta">Last updated: 7 September 2026 · Version 2026-09-07-v1</p>
+<p class="meta">Last updated: 28 December 2026 · Version 2026-12-28-v1</p>
 
 <p>This Privacy Policy explains how Upp ("Upp", "we", "us", "our") collects, uses, stores, shares and protects personal data when you use the Upp mobile application (the "App") or our website at <a href="https://glowupp.org">glowupp.org</a> (the "Website"). It is written in accordance with the EU General Data Protection Regulation (Regulation (EU) 2016/679, "GDPR"), the Slovenian Personal Data Protection Act (ZVOP-2) and the Google Play policies that apply to health and fitness apps. Please read it together with our <a href="/terms-of-service">Terms of Service</a>.</p>
 
@@ -66,7 +67,7 @@
 <h3>2.7 Technical and usage data</h3>
 <ul>
   <li><strong>Crash reports (Firebase Crashlytics):</strong> app and device version, operating system, installation identifiers, technical error context and stack traces. We do not intentionally include your name, email, routes, food entries or health measurements in crash reports.</li>
-  <li><strong>Usage analytics (PostHog EU Cloud):</strong> started <strong>only if you explicitly opt in</strong> during onboarding or from Settings → Privacy. Events are pseudonymously linked to your internal Firebase user ID (never your name, email or username) and may include screen names, feature usage and high-level attributes (for example your main goal or preferred units). They never include GPS coordinates, routes, meal names, body measurements, health readings or photos. Session replay, advertising storage and personalisation are disabled and we do not use analytics for advertising.</li>
+  <li><strong>App usage analytics (PostHog EU Cloud):</strong> started <strong>only if you explicitly opt in</strong> during onboarding or from Settings → Privacy. Events are pseudonymously linked to your internal Firebase user ID (never your name, email or username) and may include screen names, feature usage and high-level attributes (for example your main goal or preferred units). They never include GPS coordinates, routes, meal names, body measurements, health readings or photos. Session replay, advertising storage and personalisation are disabled and we do not use analytics for advertising.</li>
   <li><strong>Network and security:</strong> IP addresses and other standard technical data processed by our infrastructure (Firebase/Google Cloud) to operate and secure the service.</li>
   <li><strong>Notifications:</strong> we send reminders (workout, meals, water, streaks) as local notifications on your device. We do not send push messages through a third-party push provider and we do not collect push notification tokens.</li>
 </ul>
@@ -80,7 +81,10 @@
   <li><strong>Waitlist:</strong> if you join the early-access waitlist, we collect your email address, submission time and source. We use a one-way hash of your email to prevent duplicate registrations. We also use a shortened one-way hash of your IP address to enforce a per-hour abuse limit; the rate-limit record expires after one hour. The public waitlist counter shows only an aggregate number and never exposes email addresses.</li>
   <li><strong>Confirmation email:</strong> for a new waitlist registration, we send your email address to Resend so it can deliver the confirmation message.</li>
   <li><strong>Contact form:</strong> if you contact us through the Website, we process your name, email address and message so we can respond. The form is delivered through Formspree.</li>
-  <li><strong>Website delivery and security:</strong> Netlify processes standard request information such as IP address, browser/device information, requested URL, timestamps and security logs when it hosts and protects the Website. Upstash stores the waitlist records. Your browser may also connect to Google Fonts to download the Website typeface, which exposes standard request information such as your IP address to Google.</li>
+  <li><strong>Data deletion form:</strong> if you ask us to delete data through the Website, we process your email address, your username if you give it, and the details of your request so we can confirm and carry it out. The form is delivered through Formspree.</li>
+  <li><strong>Website delivery and security:</strong> Cloudflare processes standard request information such as IP address, browser/device information, requested URL, timestamps and security logs when it hosts and protects the Website. Upstash stores the waitlist records. The Website's fonts are served from the Website itself.</li>
+  <li id="website-analytics"><strong>Website analytics (PostHog EU Cloud):</strong> started <strong>only if you choose "Allow"</strong> when the Website asks. If you decline or do not answer, PostHog is not loaded and receives nothing. If you allow it, PostHog receives the pages you view, the buttons and links you click, the page you came from, how quickly pages load, browser and device information, and your IP address, from which an approximate location can be derived. It is linked to a random identifier stored in your browser, not to your name, email address or Upp account. We do not record what you type or replay your visit, and we do not use this data for advertising.</li>
+  <li><strong>Browser storage:</strong> we store your analytics choice in your browser so we do not have to ask again. The random PostHog identifier is stored only if you allow analytics. You can change your choice at any time through "Analytics choice" at the bottom of every Website page. If you turn analytics off, the identifier is removed from your browser.</li>
 </ul>
 <p>The Website does not use advertising cookies and we do not use Website data for behavioural advertising.</p>
 
@@ -91,11 +95,13 @@
   <tr><td>Adapting your plan to an injury or medical condition</td><td>Injury / medical condition data</td><td>Your explicit consent — Art. 9(2)(a) GDPR (separate, unticked consent)</td></tr>
   <tr><td>Reading Health Connect data for progress and personalisation</td><td>Health Connect data</td><td>Your explicit consent — Art. 9(2)(a) GDPR, given through the Health Connect permission dialogue</td></tr>
   <tr><td>Recording a run</td><td>GPS location, route, pace</td><td>Your consent — Art. 6(1)(a) GDPR, granted through the location permission</td></tr>
-  <tr><td>Optional usage analytics</td><td>Pseudonymous usage events with no directly identifying fields</td><td>Your consent — Art. 6(1)(a) GDPR, granted during onboarding or in Settings → Privacy; you can withdraw it at any time</td></tr>
+  <tr><td>Optional App usage analytics</td><td>Pseudonymous usage events with no directly identifying fields</td><td>Your consent — Art. 6(1)(a) GDPR, granted during onboarding or in Settings → Privacy; you can withdraw it at any time</td></tr>
+  <tr><td>Optional Website analytics</td><td>Pages viewed, clicks, page speed, browser and device information, IP address and a random identifier</td><td>Your consent — Art. 6(1)(a) GDPR, given when the Website asks; you can withdraw it at any time through "Analytics choice" at the bottom of every Website page</td></tr>
   <tr><td>Fixing crashes, protecting the service, preventing abuse</td><td>Crash reports, technical data</td><td>Legitimate interest — Art. 6(1)(f) GDPR (balanced and limited to what is necessary)</td></tr>
   <tr><td>Managing the early-access waitlist and sending confirmation</td><td>Email address, submission metadata</td><td>Your consent — Art. 6(1)(a) GDPR, given when you submit the waitlist form; you can withdraw it at any time</td></tr>
   <tr><td>Preventing automated or abusive Website submissions</td><td>One-way IP hash and technical request data</td><td>Legitimate interest — Art. 6(1)(f) GDPR</td></tr>
   <tr><td>Responding to Website enquiries</td><td>Name, email address and message</td><td>Steps at your request / performance of a contract — Art. 6(1)(b) GDPR, or legitimate interest — Art. 6(1)(f), depending on the enquiry</td></tr>
+  <tr><td>Handling data deletion requests sent through the Website</td><td>Email address, username if given, and request details</td><td>Legal obligation — Art. 6(1)(c) GDPR</td></tr>
 </table>
 
 <h2>4. Sharing with third parties</h2>
@@ -106,16 +112,15 @@
   <tr><td>Mapbox</td><td>Device location and map/tile requests to render maps and routes; anonymised Mapbox telemetry (device type, OS, approximate location) for map improvement</td><td>US</td></tr>
   <tr><td>FatSecret</td><td>Food search terms and barcode queries, forwarded through our own authenticated Cloud Function proxy</td><td>US</td></tr>
   <tr><td>Open Food Facts</td><td>Barcode queries sent directly from the App to the public Open Food Facts API</td><td>France (EU)</td></tr>
-  <tr><td>PostHog (EU Cloud)</td><td>Opt-in pseudonymous usage analytics events with no directly identifying fields</td><td>EU</td></tr>
-  <tr><td>Netlify</td><td>Website requests, deployment and security logs, and execution of the waitlist functions</td><td>Global infrastructure, including the US</td></tr>
+  <tr><td>PostHog (EU Cloud)</td><td>Opt-in App usage events with no directly identifying fields; opt-in Website analytics (see section 2.9)</td><td>EU</td></tr>
+  <tr><td>Cloudflare</td><td>Website requests, security logs, and execution of the waitlist functions</td><td>Global infrastructure, including the US</td></tr>
   <tr><td>Upstash</td><td>Waitlist email address, submission record, duplicate-protection hash and temporary abuse-prevention hash</td><td>Configured database region</td></tr>
   <tr><td>Resend</td><td>Waitlist email address and confirmation-email delivery metadata</td><td>US</td></tr>
-  <tr><td>Formspree</td><td>Name, email address and the message submitted through the Website contact form</td><td>US</td></tr>
-  <tr><td>Google Fonts</td><td>Standard browser request data needed to deliver the Website font</td><td>Global infrastructure, including the US</td></tr>
+  <tr><td>Formspree</td><td>Name, email address and the message or request submitted through the Website contact or data deletion form</td><td>US</td></tr>
 </table>
 
 <h2>5. International data transfers</h2>
-<p>Some of our infrastructure and processors are located outside the European Economic Area, in particular the United States (including Google/Firebase, Mapbox, FatSecret, Netlify, Resend and Formspree). Where personal data is transferred outside the EEA we rely on appropriate safeguards under Chapter V GDPR, in particular an applicable adequacy decision such as the EU–US Data Privacy Framework and/or the European Commission's Standard Contractual Clauses. Upstash processes data in the database region we configure. PostHog EU Cloud and Open Food Facts process data within the EU.</p>
+<p>Some of our infrastructure and processors are located outside the European Economic Area, in particular the United States (including Google/Firebase, Mapbox, FatSecret, Cloudflare, Resend and Formspree). Where personal data is transferred outside the EEA we rely on appropriate safeguards under Chapter V GDPR, in particular an applicable adequacy decision such as the EU–US Data Privacy Framework and/or the European Commission's Standard Contractual Clauses. Upstash processes data in the database region we configure. PostHog EU Cloud and Open Food Facts process data within the EU.</p>
 
 <h2>6. Retention</h2>
 <ul>
@@ -145,10 +150,10 @@
 <ul>
   <li><strong>Access</strong> — receive a copy of the personal data we hold about you;</li>
   <li><strong>Rectification</strong> — correct inaccurate data (you can also do this in Profile settings);</li>
-  <li><strong>Erasure</strong> — delete your account and associated data in the App through Settings → Delete Account, or request deletion by emailing <a href="mailto:jakob@glowupp.org">jakob@glowupp.org</a>;</li>
+  <li><strong>Erasure</strong> — delete your account and associated data in the App through Settings → Delete Account, or request deletion through our <a href="/data-deletion">data deletion page</a> or by emailing <a href="mailto:jakob@glowupp.org">jakob@glowupp.org</a>;</li>
   <li><strong>Restriction of processing</strong> and <strong>objection</strong> to processing based on legitimate interests;</li>
   <li><strong>Data portability</strong> — receive your data in a structured, machine-readable format;</li>
-  <li><strong>Withdraw consent</strong> at any time: location (device settings), analytics (Settings → Privacy), Health Connect (Settings → Health Connect), injury data (Settings → Adjust Plan);</li>
+  <li><strong>Withdraw consent</strong> at any time: location (device settings), App analytics (Settings → Privacy), Website analytics ("Analytics choice" at the bottom of every Website page), Health Connect (Settings → Health Connect), injury data (Settings → Adjust Plan);</li>
   <li><strong>Lodge a complaint</strong> with the Slovenian Information Commissioner (<a href="https://www.ip-rs.si">ip-rs.si</a>) or your local supervisory authority.</li>
 </ul>
 <p>To exercise any right, contact <a href="mailto:jakob@glowupp.org">jakob@glowupp.org</a>. We will respond within one month as required by the GDPR.</p>
@@ -172,6 +177,6 @@
 <p class="small">The use of information received from Google Health API and/or Developer Tools will adhere to the Google Health API Developer and User Data Policy, including the Limited Use requirements.</p>
 
 </main>
-<footer class="legal-footer"><a href="/">Home</a><a href="/privacy-policy" aria-current="page">Privacy Policy</a><a href="/terms-of-service">Terms of Service</a><a href="/data-deletion">Delete my data</a></footer>
+<footer class="legal-footer"><a href="/">Home</a><a href="/privacy-policy" aria-current="page">Privacy Policy</a><a href="/terms-of-service">Terms of Service</a><a href="/data-deletion">Delete my data</a><button class="text-link" type="button" data-analytics-choice>Analytics choice</button></footer>
 </body>
 </html>

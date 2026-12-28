@@ -34,3 +34,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .button.light { background: var(--white); color: var(--ink); }
 @media (hover: hover) { .button:hover { background: #3a3644; } .button.light:hover { background: #e6e5ec; } }
 @media (prefers-reduced-motion: reduce) { .button, .button:active { transform: none; transition: none; } }
+
+.text-link { padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+@media (hover: hover) { .text-link:hover { text-decoration: underline; text-underline-offset: .18em; } }
+
+.consent { position: fixed; z-index: 10; right: 1rem; bottom: 1rem; width: min(24rem, 100% - 2rem); padding: 1.25rem; border-radius: 1.2rem; background: var(--white); color: var(--ink); box-shadow: 0 .5rem 2.5rem rgb(23 21 28 / .28); font-size: 1rem; line-height: 1.45; }
+.consent[hidden] { display: none; }
+.consent h2 { margin: 0 0 .5rem; font-size: 1.25rem; line-height: 1.15; letter-spacing: -.02em; }
+.consent h2:focus { outline: none; }
+.consent p + p { margin-top: .5rem; font-weight: 700; }
+.consent div { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1rem; }
