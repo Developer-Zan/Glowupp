@@ -37,7 +37,7 @@ The same code also runs as a Cloudflare Worker. `cloudflare/worker.mjs` passes r
 | Page | Server |
 |---|---|
 | `/admin/reports` keeps or removes reported posts | Firebase function `adminReports` |
-| `/admin/users` finds, suspends, restores or deletes an account | Firebase function `adminUsers` |
+| `/admin/users` finds, suspends, restores or deletes an account, and can email the person the reason | Firebase function `adminUsers`; `netlify/functions/admin-notify.js` sends the email with Resend |
 | `/admin/waitlist` removes an address from the waitlist | `netlify/functions/admin-waitlist.js`, which asks `adminReports` whether the account is a moderator |
 
 - Never put passwords, allowed addresses or other secrets in `admin/`: everybody can read these files.

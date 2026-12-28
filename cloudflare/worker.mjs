@@ -2,11 +2,13 @@
 import waitlist from '../netlify/functions/waitlist.js';
 import waitlistCount from '../netlify/functions/waitlist-count.js';
 import adminWaitlist from '../netlify/functions/admin-waitlist.js';
+import adminNotify from '../netlify/functions/admin-notify.js';
 
 const routes = {
   '/api/waitlist': waitlist.handler,
   '/api/waitlist-count': waitlistCount.handler,
-  '/api/admin-waitlist': adminWaitlist.handler
+  '/api/admin-waitlist': adminWaitlist.handler,
+  '/api/admin-notify': adminNotify.handler
 };
 
 export default {

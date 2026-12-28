@@ -43,15 +43,40 @@
     <p data-part="moderator" hidden>This is a moderator’s account, so it can’t be changed here.</p>
     <div data-part="actions">
       <div class="actions">
-        <button class="button" type="button" data-part="suspend">Suspend</button>
-        <button class="button" type="button" data-part="restore" hidden>Restore</button>
+        <button class="button" type="button" data-part="open-suspend">Suspend</button>
+        <button class="button" type="button" data-part="open-restore" hidden>Restore</button>
         <button class="button remove" type="button" data-part="open-delete">Delete account and data</button>
       </div>
-      <form class="danger" data-part="delete-form" hidden>
-        <p><strong>This can’t be undone.</strong> First make sure the request came from the owner: they should confirm it from the email address of this account.</p>
-        <label>Type <b data-field="expected"></b> to confirm<input name="confirm" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+      <form class="decision" data-part="form" hidden>
+        <p data-part="about-suspend">The person can’t sign in until you restore the account. Their data and posts stay.</p>
+        <p data-part="about-restore">The person can sign in again. Nothing in the account has changed.</p>
+        <div data-part="about-delete">
+          <p><strong>A deleted account can’t be brought back.</strong> If the person broke the rules, suspend the account first, so that a mistake can still be corrected.</p>
+          <p>If the person asked for it, make sure the request came from the owner: they should confirm it from the email address of this account.</p>
+        </div>
+        <label class="check" data-part="email-choice"><input type="checkbox" name="email" checked> <span data-part="email-label"></span></label>
+        <div data-part="email-fields">
+          <label data-part="reason-field">Reason
+            <select name="reason">
+              <option value="" disabled selected>Choose a reason</option>
+              <option value="request" data-only="delete">You asked us to delete it</option>
+              <option value="spam">Spam, bots, or manipulating followers, likes, XP or challenges</option>
+              <option value="harassment">Harassing, hateful or discriminatory content</option>
+              <option value="inappropriate">Sexually explicit, illegal or otherwise offensive content</option>
+              <option value="fake">Impersonating another person, or a fake profile</option>
+              <option value="privacy">Posting other people’s personal information without their consent</option>
+              <option value="security">Interfering with the app or its security</option>
+              <option value="age">The account belongs to a person under 15</option>
+              <option value="compromised" data-only="suspend">Someone else may be using your account</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label><span data-part="note-label">Details (optional)</span><textarea name="note" rows="3" maxlength="1000"></textarea></label>
+          <p class="hint">The person reads this exactly as it is here. The rest of the email is in English. Don’t name whoever reported them.</p>
+        </div>
+        <label data-part="confirm-field">Type <b data-field="expected"></b> to confirm<input name="confirm" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
         <div class="actions">
-          <button class="button remove" data-part="delete">Delete for good</button>
+          <button class="button remove" data-part="submit"></button>
           <button class="button light" type="button" data-part="cancel">Cancel</button>
         </div>
       </form>
