@@ -81,6 +81,20 @@ test('restored email needs no reason and goes to the address of the account', as
   assert.ok(!sent[0].text.includes('Reason'));
 });
 
+test('a message written by a moderator goes to the address of the account', async t => {
+  const sent = setup(t, { user: { ...suspended, exists: true, disabled: false } });
+  const message = { kind: 'message', uid: 'u1', subject: 'About your\r\n <i>question</i>', note: 'First line.\n\nSecond line.', email: 'other@example.com' };
+  assert.equal((await post(message)).statusCode, 200);
+  assert.deepEqual(sent[0].to, ['runner@example.com']);
+  assert.equal(sent[0].subject, 'About your <i>question</i>');
+  assert.ok(sent[0].text.includes('First line.\n\nSecond line.'));
+  assert.ok(!sent[0].html.includes('<i>'));
+  for (const change of [{ subject: '' }, { subject: 'x'.repeat(151) }, { note: ' ' }, { note: 'x'.repeat(5001) }]) {
+    assert.equal((await post({ ...message, ...change })).statusCode, 400);
+  }
+  assert.equal(sent.length, 1);
+});
+
 test('nothing is sent when the decision did not happen', async t => {
   let sent = setup(t, { user: { ...suspended, disabled: false } });
   assert.equal((await post(suspend)).statusCode, 409);
@@ -102,6 +116,7 @@ test('reports a failed delivery', async t => {
 
 test('the form offers exactly the reasons the emails know', () => {
   const html = readFileSync(join(__dirname, '../admin/users.html'), 'utf8');
-  const options = [...html.matchAll(/<option value="(\w+)"(?: data-only="(\w+)")?>([^<]+)<\/option>/g)].map(([, key, only, text]) => [key, only, text]);
+  const select = html.slice(html.indexOf('<select name="reason">'), html.indexOf('</select>', html.indexOf('<select name="reason">')));
+  const options = [...select.matchAll(/<option value="(\w+)"(?: data-only="(\w+)")?>([^<]+)<\/option>/g)].map(([, key, only, text]) => [key, only, text]);
   assert.deepEqual(options, Object.entries(REASONS).map(([key, { only, text }]) => [key, only, text]));
 });

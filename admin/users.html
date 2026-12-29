@@ -27,6 +27,19 @@
       <div><input id="query" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="254" required><button class="button">Find</button></div>
     </form>
     <div id="result"></div>
+    <section id="browse" hidden>
+      <h2 id="total">Accounts</h2>
+      <div class="bar">
+        <label>Show <select id="filter">
+          <option value="all">Everyone, newest first</option>
+          <option value="suspended">Suspended</option>
+          <option value="unverified">Email address not confirmed</option>
+          <option value="deletion-failed">Deletion failed</option>
+        </select></label>
+      </div>
+      <ul class="rows" id="accounts"></ul>
+      <div class="actions"><button class="button light" id="more" type="button" hidden>Show more</button></div>
+    </section>
   </div>
 </main>
 
@@ -81,6 +94,37 @@
         </div>
       </form>
     </div>
+    <details data-part="more" hidden>
+      <summary>More about this account</summary>
+      <p data-part="more-message" role="status"></p>
+      <div data-part="more-panel" hidden>
+        <dl>
+          <div><dt>Email</dt><dd data-field="verified"></dd></div>
+          <div><dt>Signs in with</dt><dd data-field="providers"></dd></div>
+          <div><dt>Profile</dt><dd data-field="visibility"></dd></div>
+          <div><dt>Followers</dt><dd data-field="followers"></dd></div>
+          <div><dt>Posts</dt><dd><a data-part="posts"></a></dd></div>
+        </dl>
+        <div class="actions">
+          <button class="button light" type="button" data-part="open-letter">Write an email</button>
+          <button class="button light" type="button" data-part="reset">Send password reset</button>
+          <button class="button light" type="button" data-part="sign-out">Sign out everywhere</button>
+          <button class="button light" type="button" data-part="open-export">Download data</button>
+        </div>
+        <form class="decision" data-part="letter" hidden>
+          <label>Subject<input name="subject" maxlength="150" required></label>
+          <label>Message<textarea name="text" rows="6" maxlength="5000" required></textarea></label>
+          <p class="hint">“Hello,” and “Kind regards, The Upp team” are added for you. Replies go to info@glowupp.org.</p>
+          <div class="actions"><button class="button">Send email</button><button class="button light" type="button" data-close>Cancel</button></div>
+        </form>
+        <form class="decision" data-part="export" hidden>
+          <p><strong>This file holds health data.</strong> Use it only when the person asked for a copy of their data. Send it only to the address of this account, then delete the file from your computer.</p>
+          <p>It has the profile, training, food and run data, and their posts. It does not have comments on other people’s posts, or streaks and challenges with friends.</p>
+          <label>Type <b data-field="export-expected"></b> to confirm<input name="confirm" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+          <div class="actions"><button class="button">Download data</button><button class="button light" type="button" data-close>Cancel</button></div>
+        </form>
+      </div>
+    </details>
   </article>
 </template>
 

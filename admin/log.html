@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ff6411">
+<title>Upp – activity log</title>
+<!-- No analytics or other people's scripts here. The scripts find the parts by id and data attributes. -->
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header class="admin-nav">
+  <a class="logo" href="/admin/" aria-label="Upp admin home"><img src="/logo.svg" alt="" width="2135" height="717"></a>
+  <button class="text-link" id="sign-out" type="button" hidden>Sign out</button>
+</header>
+<main class="wrap">
+  <a class="back" href="/admin/">All tools</a>
+  <h1>Activity log</h1>
+  <p id="message" role="status">Loading…</p>
+  <div class="actions"><button class="button" id="sign-in" type="button" hidden>Sign in with Google</button></div>
+  <div id="panel" hidden>
+    <p>What the team did with accounts, switches and the team itself. Entries are deleted after 180 days.</p>
+    <ul class="rows" id="entries"></ul>
+    <div class="actions"><button class="button light" id="more" type="button" hidden>Show more</button></div>
+  </div>
+</main>
+
+<script type="module" src="/admin/log.js"></script>
+</body>
+</html>

@@ -42,6 +42,13 @@ async function handler(event) {
 
     let body;
     try { body = JSON.parse(event.body || '{}'); } catch { return json(400, { error: 'bad-request' }); }
+    if (body?.action === 'list') {
+      const values = await redis(['HVALS', 'waitlist:entries']);
+      const entries = values.map(value => JSON.parse(value))
+        .map(({ email, submittedAt }) => ({ email, submittedAt: submittedAt || '' }))
+        .sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
+      return json(200, { entries });
+    }
     const email = String(body?.email || '').trim().toLowerCase();
     if (!email || email.length > 254) return json(400, { error: 'bad-request' });
 
