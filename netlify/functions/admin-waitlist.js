@@ -29,6 +29,11 @@ async function redis(command) {
   return data.result;
 }
 
+// An entry edited by hand can be broken JSON. It then has no date, but still shows up and can be removed.
+function joinedAt(record) {
+  try { return String(JSON.parse(record).submittedAt || ''); } catch { return ''; }
+}
+
 async function handler(event) {
   if (event.httpMethod !== 'POST') return json(405, { error: 'bad-request' }, { Allow: 'POST' });
   if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) {
@@ -43,10 +48,10 @@ async function handler(event) {
     let body;
     try { body = JSON.parse(event.body || '{}'); } catch { return json(400, { error: 'bad-request' }); }
     if (body?.action === 'list') {
-      const values = await redis(['HVALS', 'waitlist:entries']);
-      const entries = values.map(value => JSON.parse(value))
-        .map(({ email, submittedAt }) => ({ email, submittedAt: submittedAt || '' }))
-        .sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
+      // Address, record, address, record, …
+      const pairs = await redis(['HGETALL', 'waitlist:entries']), entries = [];
+      for (let i = 0; i < pairs.length; i += 2) entries.push({ email: pairs[i], submittedAt: joinedAt(pairs[i + 1]) });
+      entries.sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
       return json(200, { entries });
     }
     const email = String(body?.email || '').trim().toLowerCase();
@@ -54,7 +59,7 @@ async function handler(event) {
 
     if (body.action === 'find') {
       const record = await redis(['HGET', 'waitlist:entries', email]);
-      return json(200, { entry: record ? { email, submittedAt: JSON.parse(record).submittedAt || '' } : null });
+      return json(200, { entry: record ? { email, submittedAt: joinedAt(record) } : null });
     }
     if (body.action === 'remove') {
       // Both places where waitlist.js stores the address, in one step.
