@@ -40,12 +40,23 @@ test('finds an entry', async t => {
 });
 
 test('lists everyone, newest first, with only the address and the date', async t => {
-  const record = (email, submittedAt) => JSON.stringify({ email, submittedAt, source: 'hero' });
-  const commands = setup(t, { result: [record('old@b.co', '2026-07-01T00:00:00.000Z'), record('new@b.co', '2026-07-15T00:00:00.000Z'), record('x@b.co')] });
+  const record = (email, submittedAt) => [email, JSON.stringify({ email, submittedAt, source: 'hero' })];
+  const commands = setup(t, { result: [...record('old@b.co', '2026-07-01T00:00:00.000Z'), ...record('new@b.co', '2026-07-15T00:00:00.000Z'), ...record('x@b.co')] });
   assert.deepEqual(JSON.parse((await post({ action: 'list' })).body).entries, [
     { email: 'new@b.co', submittedAt: '2026-07-15T00:00:00.000Z' }, { email: 'old@b.co', submittedAt: '2026-07-01T00:00:00.000Z' }, { email: 'x@b.co', submittedAt: '' }
   ]);
-  assert.deepEqual(commands, [['HVALS', 'waitlist:entries']]);
+  assert.deepEqual(commands, [['HGETALL', 'waitlist:entries']]);
+});
+
+test('still shows an entry with a broken record', async t => {
+  const broken = '{\n"email":"hand@b.co",\n}';
+  setup(t, { result: ['hand@b.co', broken, 'a@b.co', JSON.stringify({ email: 'a@b.co', submittedAt: '2026-07-15T00:00:00.000Z' })] });
+  const { statusCode, body } = await post({ action: 'list' });
+  assert.equal(statusCode, 200);
+  assert.deepEqual(JSON.parse(body).entries, [{ email: 'a@b.co', submittedAt: '2026-07-15T00:00:00.000Z' }, { email: 'hand@b.co', submittedAt: '' }]);
+  t.mock.restoreAll();
+  setup(t, { result: broken });
+  assert.deepEqual(JSON.parse((await post({ action: 'find', email: 'hand@b.co' })).body), { entry: { email: 'hand@b.co', submittedAt: '' } });
 });
 
 test('removes both records of an address', async t => {
