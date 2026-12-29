@@ -3,7 +3,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import {
   getAuth, connectAuthEmulator, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut,
-  setPersistence, browserSessionPersistence,
+  setPersistence, browserSessionPersistence, sendPasswordResetEmail,
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import { firebaseConfig } from "./config.js";
 
@@ -13,6 +13,7 @@ const FUNCTIONS = LOCAL
   : `https://us-central1-${firebaseConfig.projectId}.cloudfunctions.net`;
 export const REPORTS = `${FUNCTIONS}/adminReports`;
 export const USERS = `${FUNCTIONS}/adminUsers`;
+export const CONSOLE = `${FUNCTIONS}/adminConsole`;
 export const WAITLIST = "/api/admin-waitlist";
 export const NOTIFY = "/api/admin-notify";
 
@@ -22,11 +23,23 @@ if (LOCAL) connectAuthEmulator(auth, "http://127.0.0.1:9099");
 const ERRORS = {
   "sign-in": "Please sign in again.",
   "not-allowed": "This account may not open this page.",
+  "owners-only": "Only an owner of Upp can do this.",
   unreachable: "The server did not answer. Check your connection, or this tool may not be switched on yet.",
 };
 
 export const $ = (id) => document.getElementById(id);
 export function say(text) { $("message").textContent = text; }
+export const when = (ms) => (ms ? new Date(ms).toLocaleString() : "–");
+// The same email the app sends for "Forgot password".
+export const sendPasswordReset = (email) => sendPasswordResetEmail(auth, email);
+
+export function download(name, type, content) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([content], { type }));
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+}
 
 export async function call(url, body) {
   const token = await auth.currentUser.getIdToken();

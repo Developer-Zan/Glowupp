@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ff6411">
+<title>Upp – app settings</title>
+<!-- No analytics or other people's scripts here. The scripts find the parts by id and data attributes. -->
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header class="admin-nav">
+  <a class="logo" href="/admin/" aria-label="Upp admin home"><img src="/logo.svg" alt="" width="2135" height="717"></a>
+  <button class="text-link" id="sign-out" type="button" hidden>Sign out</button>
+</header>
+<main class="wrap">
+  <a class="back" href="/admin/">All tools</a>
+  <h1>App and team</h1>
+  <p id="message" role="status">Loading…</p>
+  <div class="actions"><button class="button" id="sign-in" type="button" hidden>Sign in with Google</button></div>
+  <div id="panel" hidden>
+    <section>
+      <h2>App switches</h2>
+      <p data-owner="false" hidden>You can look, but only an owner can change these.</p>
+      <ul class="switches" id="switches"></ul>
+    </section>
+    <section>
+      <h2>Team</h2>
+      <p>These Google accounts can open the admin pages. Owners can also use the switches, change the team, download a person’s data and write posts. Owners are set in Firebase only.</p>
+      <ul class="rows" id="team"></ul>
+      <form class="search" id="add" data-owner="true" hidden>
+        <label for="address">Add a Google account</label>
+        <div><input id="address" type="email" autocomplete="off" maxlength="254" required><button class="button">Add</button></div>
+      </form>
+    </section>
+    <section>
+      <h2>Upp account for posts</h2>
+      <p>Posts written in <a href="/admin/posts">Posts</a> show this account’s name and picture. It needs a public profile in the app, and must be on the team or end with @glowupp.org.</p>
+      <p><strong id="post-account"></strong></p>
+      <form class="search" id="choose" data-owner="true" hidden>
+        <label for="account">Email address of the account</label>
+        <div><input id="account" type="email" autocomplete="off" maxlength="254" required><button class="button">Use it</button></div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<template id="switch-template">
+  <li>
+    <div><strong data-field="name"></strong><span data-field="about"></span><span class="warning" data-field="problem"></span></div>
+    <strong class="status" data-field="state"></strong>
+    <button class="button" type="button"></button>
+  </li>
+</template>
+
+<script type="module" src="/admin/settings.js"></script>
+</body>
+</html>

@@ -32,13 +32,14 @@ The same code also runs as a Cloudflare Worker. `cloudflare/worker.mjs` passes r
 
 ## Admin pages
 
-`/admin` is the private area for the Upp team: one Google sign-in, then the tools. The server checks the account on every call; the allowed addresses are in Firestore under `system_config/moderators`, field `emails`.
+`/admin` is the private area for the Upp team: one Google sign-in, then the tools. The server checks the account on every call; the allowed addresses are in Firestore under `system_config/moderators`, field `emails`. Addresses that are also in the field `owners` can use the app switches, change the team, download a person’s data and write Community posts.
 
 | Page | Server |
 |---|---|
 | `/admin/reports` keeps or removes reported posts | Firebase function `adminReports` |
-| `/admin/users` finds, suspends, restores or deletes an account, and can email the person the reason | Firebase function `adminUsers`; `netlify/functions/admin-notify.js` sends the email with Resend |
-| `/admin/waitlist` removes an address from the waitlist | `netlify/functions/admin-waitlist.js`, which asks `adminReports` whether the account is a moderator |
+| `/admin/users` finds, suspends, restores or deletes an account, and can email the person | Firebase function `adminUsers`; `netlify/functions/admin-notify.js` sends the emails with Resend |
+| The list of all accounts, “More about this account”, `/admin/posts`, `/admin/settings`, `/admin/log` and the numbers on `/admin` | Firebase function `adminConsole`; until it is deployed these show “Not switched on yet” |
+| `/admin/waitlist` shows and downloads the waitlist, and removes an address | `netlify/functions/admin-waitlist.js`, which asks `adminReports` whether the account is a moderator |
 
 - Never put passwords, allowed addresses or other secrets in `admin/`: everybody can read these files.
 - Show post text only with `textContent`, because users write it.

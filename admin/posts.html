@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ff6411">
+<title>Upp – posts</title>
+<!-- No analytics or other people's scripts here. The scripts find the parts by id and data attributes. -->
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header class="admin-nav">
+  <a class="logo" href="/admin/" aria-label="Upp admin home"><img src="/logo.svg" alt="" width="2135" height="717"></a>
+  <button class="text-link" id="sign-out" type="button" hidden>Sign out</button>
+</header>
+<main class="wrap">
+  <a class="back" href="/admin/">All tools</a>
+  <h1>Posts</h1>
+  <p id="message" role="status">Loading…</p>
+  <div class="actions"><button class="button" id="sign-in" type="button" hidden>Sign in with Google</button></div>
+  <div id="panel" hidden>
+    <div class="actions" id="write" hidden><button class="button" id="open-new" type="button">Write a post</button></div>
+    <p id="no-account" hidden>To write posts, first choose the Upp account they come from in <a href="/admin/settings">App and team</a>.</p>
+    <form class="decision new-post" id="new" hidden>
+      <div class="fields">
+        <label>Look<select name="style"><option value="text">Title and text</option><option value="number">Big number</option></select></label>
+        <label data-number hidden>Number<input name="number" maxlength="10" autocomplete="off" placeholder="7"></label>
+        <label>Title <span class="hint" data-count="title"></span><input name="title" autocomplete="off" required></label>
+        <label>Text <span class="hint" data-count="text"></span><textarea name="text" rows="3"></textarea></label>
+        <p class="hint">Everyone who uses Community can see, like and comment on it. Links can’t be tapped, and photos aren’t possible.</p>
+        <div class="actions"><button class="button">Publish post</button><button class="button light" type="button" id="close-new">Cancel</button></div>
+      </div>
+      <div>
+        <p class="hint">About how it looks in the app</p>
+        <div class="app-card">
+          <strong data-preview="author"></strong>
+          <div class="app-post" data-style="text"><b data-preview="title"></b><span data-preview="text"></span><i data-preview="number"></i></div>
+        </div>
+      </div>
+    </form>
+    <div class="bar">
+      <label>Show <select id="filter"><option value="all">All posts, newest first</option><option value="hidden">Posts that aren’t visible</option></select></label>
+      <button class="text-link" id="everyone" type="button" hidden>Show everyone’s posts</button>
+    </div>
+    <div id="posts"></div>
+    <div class="actions"><button class="button light" id="more" type="button" hidden>Show more</button></div>
+  </div>
+</main>
+
+<template id="post-template">
+  <article class="report">
+    <strong class="status" data-field="status"></strong>
+    <h2 data-field="title"></h2>
+    <p data-field="description"></p>
+    <dl>
+      <div><dt>Author</dt><dd><a data-part="author"></a></dd></div>
+      <div><dt>Posted</dt><dd data-field="created"></dd></div>
+      <div><dt>Shown to</dt><dd data-field="visibility"></dd></div>
+      <div><dt>Activity</dt><dd data-field="activity"></dd></div>
+    </dl>
+    <details><summary>Details</summary><pre data-field="details"></pre></details>
+    <div class="actions">
+      <button class="button remove" type="button" data-action="remove">Remove</button>
+      <button class="button remove" type="button" data-action="delete">Delete</button>
+      <button class="button" type="button" data-action="keep">Make visible</button>
+    </div>
+  </article>
+</template>
+
+<script type="module" src="/admin/posts.js"></script>
+</body>
+</html>

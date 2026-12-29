@@ -39,6 +39,15 @@ test('finds an entry', async t => {
   assert.deepEqual(commands, [['HGET', 'waitlist:entries', 'a@b.co']]);
 });
 
+test('lists everyone, newest first, with only the address and the date', async t => {
+  const record = (email, submittedAt) => JSON.stringify({ email, submittedAt, source: 'hero' });
+  const commands = setup(t, { result: [record('old@b.co', '2026-07-01T00:00:00.000Z'), record('new@b.co', '2026-07-15T00:00:00.000Z'), record('x@b.co')] });
+  assert.deepEqual(JSON.parse((await post({ action: 'list' })).body).entries, [
+    { email: 'new@b.co', submittedAt: '2026-07-15T00:00:00.000Z' }, { email: 'old@b.co', submittedAt: '2026-07-01T00:00:00.000Z' }, { email: 'x@b.co', submittedAt: '' }
+  ]);
+  assert.deepEqual(commands, [['HVALS', 'waitlist:entries']]);
+});
+
 test('removes both records of an address', async t => {
   const commands = setup(t, { result: 1 });
   assert.deepEqual(JSON.parse((await post({ action: 'remove', email: 'A@b.co' })).body), { removed: true });
@@ -48,7 +57,7 @@ test('removes both records of an address', async t => {
 
 test('rejects unknown actions and missing addresses', async t => {
   const commands = setup(t);
-  assert.equal((await post({ action: 'list', email: 'a@b.co' })).statusCode, 400);
+  assert.equal((await post({ action: 'nonsense', email: 'a@b.co' })).statusCode, 400);
   assert.equal((await post({ action: 'remove' })).statusCode, 400);
   assert.equal(commands.length, 0);
 });
