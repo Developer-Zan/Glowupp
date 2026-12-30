@@ -25,6 +25,13 @@ html, body { overflow-x: clip; }
 .top nav a { padding: .5rem 0; font-weight: 600; text-decoration: none; }
 .top nav a:hover, footer nav a:hover { text-decoration: underline; }
 .hero h1 { margin-top: clamp(.5rem, 3svh, 2.5rem); font-size: min(9.3vw, 21svh, 12rem); line-height: .87; letter-spacing: -.045em; }
+.countdown { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: clamp(1.25rem, 3.5svh, 2.25rem); }
+.countdown[hidden] { display: none; }
+.countdown p { font-weight: 700; line-height: 1.35; }
+.clock { display: flex; gap: 1.1rem; }
+.clock span { font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.clock b { display: flex; font: 860 clamp(2.5rem, 4.4vw, 4rem)/1 "Archivo Expanded", "Arial Black", sans-serif; letter-spacing: -.03em; }
+.clock i { width: .84em; font-style: normal; text-align: center; }
 .hero-copy { position: relative; z-index: 2; width: min(33rem, 48%); margin-top: auto; padding-top: 2rem; }
 .hero-copy > p { font-size: 1.25rem; line-height: 1.45; font-weight: 500; }
 .hero-figure { --h: min(122svh, 76rem, 80vw); position: absolute; right: -4vw; bottom: 1.25rem; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 2rem; -webkit-tap-highlight-color: transparent; }
