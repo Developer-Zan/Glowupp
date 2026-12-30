@@ -12,7 +12,7 @@
   let current;
 
   const load = () => {
-    file ||= Promise.all([uppRive.runtime(), uppRive.file('chest.riv')]).then(([, buffer]) => buffer);
+    file ||= Promise.all([uppRive.runtime(), uppRive.file('chest-final.riv')]).then(([, buffer]) => buffer);
     file.catch(() => { file = null; });
     return file;
   };
@@ -28,8 +28,8 @@
     context.clearRect = (...args) => { count = 0; clearRect(...args); };
     context.fill = (...args) => {
       count += 1;
-      // The file paints only a black screen for its first two seconds. The still image
-      // in the stage covers that, plus the 20 frames the chest needs to get its colours.
+      // The still image in the stage covers the first 20 frames, which the chest needs
+      // to get its colours.
       if (count === 40 && ++drawn === 20) canvas.classList.add('live');
       if (count < 3 || count > 8) fill(...args);
     };

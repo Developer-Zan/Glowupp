@@ -36,7 +36,7 @@
   };
   window.uppRive = { runtime, file };
 
-  const loadAssets = () => assets ||= Promise.all([runtime(), file('karakter1.riv')]).then(([, buffer]) => buffer);
+  const loadAssets = () => assets ||= Promise.all([runtime(), file('character-final.riv')]).then(([, buffer]) => buffer);
 
   class Character {
     constructor(element) {
@@ -55,7 +55,7 @@
       const scale = Math.min(devicePixelRatio || 1, 2);
       canvas.width = Math.round(box.width * scale);
       canvas.height = Math.round(box.height * scale);
-      this.dropBackground(canvas);
+      this.showWhenColoured(canvas);
       this.element.append(canvas);
       this.canvas = canvas;
       this.rive = new rive.Rive({
@@ -70,19 +70,16 @@
       });
     }
 
-    // The artboard paints a solid slate rectangle first. Skipping that one fill per
-    // frame lets the character stand on the page's own colours.
-    dropBackground(canvas) {
+    // Colours arrive a frame or two after loading; until then everything is black and
+    // the still image stays in front.
+    showWhenColoured(canvas) {
       const context = canvas.getContext('2d');
       const fill = context.fill.bind(context);
-      const clearRect = context.clearRect.bind(context);
-      let first = true;
-      context.clearRect = (...args) => { first = true; clearRect(...args); };
       context.fill = (...args) => {
-        if (!first) return fill(...args);
-        first = false;
-        // Colours arrive a frame or two after loading; until then everything is black.
-        if (context.fillStyle !== '#000000') this.element.classList.add('live');
+        fill(...args);
+        if (context.fillStyle === '#000000') return;
+        context.fill = fill;
+        this.element.classList.add('live');
       };
     }
 
