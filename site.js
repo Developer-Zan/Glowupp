@@ -17,32 +17,6 @@ heroButton.addEventListener('click', () => {
   $('.tap-hint').classList.add('done');
 });
 
-/* Countdown: disappears by itself at launch time */
-const LAUNCH = new Date('2027-01-01T19:30:00+01:00');
-const countdown = $('#countdown');
-const clock = $$('b', countdown);
-const tick = () => {
-  const left = LAUNCH - Date.now();
-  countdown.hidden = left <= 0;
-  if (left <= 0) return;
-  const seconds = Math.ceil(left / 1000);
-  const parts = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];
-  clock.forEach((element, index) => {
-    // One box per digit keeps the numbers from shifting as they change.
-    element.replaceChildren(...String(parts[index]).padStart(2, '0').split('').map(digit => {
-      const box = document.createElement('i');
-      box.textContent = digit;
-      return box;
-    }));
-  });
-  setTimeout(tick, left % 1000 || 1000);
-};
-const launchTime = $('time', countdown);
-launchTime.dateTime = LAUNCH.toISOString();
-// Shown in the visitor's own time zone.
-launchTime.textContent = `${LAUNCH.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })} at ${LAUNCH.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
-tick();
-
 /* Story: outfit follows the poster, muscle follows the scroll */
 const story = $('.story');
 const storyCharacter = uppCharacter($('[data-story]'));
